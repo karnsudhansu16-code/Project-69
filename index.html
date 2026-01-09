@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Everything ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; overflow: hidden; font-family: 'Playfair Display', serif; background: linear-gradient(-45deg, #ff0a54, #ff70a6, #70d6ff, #480ca8); background-size: 400% 400%; animation: gradientBG 15s ease infinite; display: flex; justify-content: center; align-items: center; height: 100vh; color: white; cursor: pointer; }
+        @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .tap-msg { position: absolute; top: 20px; font-size: 1.2rem; letter-spacing: 2px; animation: blink 2s infinite; z-index: 100; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        @keyframes blink { 0%,100% {opacity:0.3;} 50% {opacity:1;} }
+        .slide-container { width: 90%; max-width: 700px; height: 80vh; display: flex; justify-content: center; align-items: center; }
+        .slide { display: none; flex-direction: column; align-items: center; text-align: center; animation: fade 1.2s ease; }
+        @keyframes fade { from {opacity:0; transform:scale(0.95);} to {opacity:1; transform:scale(1);} }
+        .slide img { width: 100%; max-height: 50vh; object-fit: cover; border-radius: 20px; box-shadow: 0 25px 60px rgba(0,0,0,0.4); margin-bottom: 25px; border: 5px solid white; }
+        .text { font-family: 'Dancing Script', cursive; font-size: clamp(1.5rem, 5vw, 2.5rem); padding: 15px; background: rgba(0,0,0,0.3); border-radius: 15px; backdrop-filter: blur(5px); }
+        .heart { position: absolute; pointer-events: none; animation: float 6s linear forwards; z-index: 50; }
+        @keyframes float { 0% {transform: translateY(110vh) rotate(0deg); opacity:1;} 100% {transform: translateY(-10vh) rotate(360deg); opacity:0;} }
+    </style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="tap-msg">✨ Tap anywhere to start the magic ✨</div>
+
+<div class="slide-container">
+    <div class="slide"><img src="image1.jpeg"><p class="text">Happy Birthday to the girl who makes my world brighter. ❤️ Buduuuuu</p></div>
+    <div class="slide"><img src="image2.jpeg"><p class="text">You’re not just my girlfriend, you’re my favorite feeling ✨</p></div>
+    <div class="slide"><img src="image3.jpeg"><p class="text">If love had a birthday, it would look like you 💗</p></div>
+    <div class="slide"><img src="image4.jpeg"><p class="text">No matter where life takes us, my heart chooses you</p></div>
+    <div class="slide"><img src="image5.jpeg"><p class="text">I love how you understand me, even when I stay silent</p></div>
+    <div class="slide"><img src="image6.jpeg"><p class="text">Not everyone deserves loyalty. You earned mine.</p></div>
+    <div class="slide"><img src="image7.jpeg"><p class="text">Beautiful. Strong. A little crazy. Unforgettable.</p></div>
+    <div class="slide"><img src="image8.jpeg"><p class="text">Dramatic. Stubborn. Cute when angry. Still mine 😌</p></div>
+    <div class="slide"><img src="image9.jpeg"><p class="text">Stay real. Stay mine. Always.</p></div>
+    <div class="slide"><img src="image10.jpeg"><p class="text">Always yours ❤️🎂 Babaayyyy ani sorry ma 2 weeks dekhi ttimlai time dina pairako thina because i was coding this ani ma maathi kahile jadina thiye tyo sab bahana thiyo i could make this in half hours too through video editing but i done this for you because you are very special for me</p></div>
+</div>
+
+<script>
+    let slides = document.querySelectorAll(".slide");
+    let index = 0;
+    let musicStarted = false;
+    let music = document.getElementById("bgMusic");
+
+    function showSlide() {
+        slides.forEach(s => s.style.display = "none");
+        slides[index].style.display = "flex";
+        index = (index + 1) % slides.length;
+    }
+
+    document.body.addEventListener("click", () => {
+        if (!musicStarted) {
+            music.play().catch(e => console.log("Music error"));
+            document.querySelector(".tap-msg").style.display = "none";
+            musicStarted = true;
+            showSlide();
+            setInterval(showSlide, 3500);
+        }
+    });
+
+    // Hearts
+    setInterval(() => {
+        let h = document.createElement("div");
+        h.className = "heart";
+        h.innerHTML = ["❤️","💖","✨","🌸"][Math.floor(Math.random()*4)];
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.fontSize = (Math.random() * 20 + 20) + "px";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 6000);
+    }, 400);
+</script>
+</body>
+</html>
